@@ -1,0 +1,66 @@
+{
+  "name": "po-approval",
+  "private": true,
+  "scripts": {
+    "start": "npm run build && node dist/po/server.mjs",
+    "build": "node scripts/angular.mjs build && node scripts/stage.mjs",
+    "test": "vitest run",
+    "dev": "node scripts/angular.mjs serve",
+    "preview": "node dist/po/server.mjs",
+    "test:hosting": "node --test scripts/check-host.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@syncfusion/ej2-angular-buttons": "35.1.37",
+    "@syncfusion/ej2-angular-calendars": "35.1.37",
+    "@syncfusion/ej2-angular-inputs": "35.1.37",
+    "@syncfusion/ej2-angular-notifications": "35.1.37",
+    "@syncfusion/ej2-angular-pdfviewer": "35.1.37",
+    "@syncfusion/ej2-angular-popups": "35.1.37",
+    "@syncfusion/ej2-base": "35.1.37",
+    "@syncfusion/ej2-buttons": "35.1.37",
+    "@syncfusion/ej2-tailwind3-dark-theme": "35.1.37",
+    "@syncfusion/ej2-tailwind3-theme": "35.1.37",
+    "lucide": "1.94.0",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "22",
+    "@angular/cli": "22",
+    "@angular/compiler-cli": "22.3.4",
+    "@tailwindcss/postcss": "4.3.3",
+    "postcss": "8",
+    "tailwindcss": "4.3.3",
+    "typescript": "6",
+    "vitest": "4"
+  },
+  "version": "1.0.0",
+  "showcase": {
+    "id": "custom-signature",
+    "platform": "angular"
+  },
+  "overrides": {
+    "@syncfusion/ej2-angular-base": "35.1.37",
+    "@syncfusion/ej2-calendars": "35.1.37",
+    "@syncfusion/ej2-buttons": "35.1.37",
+    "@syncfusion/ej2-inputs": "35.1.37",
+    "@syncfusion/ej2-popups": "35.1.37",
+    "@syncfusion/ej2-dropdowns": "35.1.37",
+    "@syncfusion/ej2-filemanager": "35.1.37",
+    "@syncfusion/ej2-grids": "35.1.37",
+    "@syncfusion/ej2-layouts": "35.1.37",
+    "@syncfusion/ej2-lists": "35.1.37",
+    "@syncfusion/ej2-navigations": "35.1.37",
+    "@syncfusion/ej2-pdf": "35.1.37",
+    "@syncfusion/ej2-pdf-data-extract": "35.1.37",
+    "@syncfusion/ej2-pdf-export": "35.1.37",
+    "@syncfusion/ej2-querybuilder": "35.1.37",
+    "@syncfusion/ej2-richtexteditor": "35.1.37"
+  }
+}

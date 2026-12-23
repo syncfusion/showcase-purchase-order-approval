@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "documentUrl": "documents/PO-2026-0148.pdf",
+  "exampleImageUrl": "images/signature.png",
+  "managerImageUrl": "images/manager-signature.png",
+  "order": {
+    "id": "PO-2026-0148",
+    "company": "Alder Works",
+    "supplier": "Summit Office Supply",
+    "issueDate": "2026-12-21",
+    "requiredBy": "2027-01-08",
+    "shipTo": "Alder Works IT receiving",
+    "terms": "Net 30",
+    "costCenter": "IT-410",
+    "currency": "USD",
+    "deliveryCents": 14000,
+    "taxCents": 0,
+    "lines": [
+      { "sku": "MON-27", "description": "27-inch monitor", "quantity": 12, "unitCents": 24500 },
+      { "sku": "DOC-C", "description": "USB-C dock", "quantity": 12, "unitCents": 12500 },
+      { "sku": "KEY-W", "description": "Wireless keyboard kit", "quantity": 12, "unitCents": 3500 }
+    ]
+  },
+  "quote": { "id": "Q-4821", "supplier": "Summit Office Supply", "totalCents": 500000 },
+  "budget": { "costCenter": "IT-410", "availableCents": 550000 }
+}

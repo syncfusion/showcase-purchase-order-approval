@@ -1,0 +1,39 @@
+<header class="topbar flex items-center">
+  <span class="brand"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6m-12 6 3 3 5-5"/></svg></span>
+  <h1>Purchase order approval</h1>
+  @if(sample && data){<span class="po-id">{{data.order.id}}</span>}
+  <div class="mode"><ejs-checkbox id="custom" label="Enable Custom Signature" [checked]="custom" (change)="toggle(!!$event.checked)"/></div>
+</header>
+<main>
+  <section class="workspace" aria-label="PDF document">
+    @if(documentPath){
+      <ejs-pdfviewer id="viewer" #viewer [documentPath]="documentPath" [resourceUrl]="resource"
+        height="100%" width="100%" (documentLoad)="loaded()" (documentUnload)="unload()"
+        (documentLoadFailed)="failed()" (formFieldClick)="clicked($event)"/>
+    }
+    @if(failure){<div class="state"><ejs-message severity="Error">{{failure}}</ejs-message> <button ejs-button (click)="retry()">Retry</button></div>}
+    @else if(loading){<div class="state" role="status"><span poSpinner class="loading-spinner" aria-hidden="true"></span>Loading document…</div>}
+  </section>
+  @if(sample && data){
+    <aside>
+      @if(dateMessage){<ejs-message class="date-error" severity="Error" [content]="dateMessage"/>}
+      <po-review [fields]="fields" [orderData]="data"/>
+      @if(local){<ejs-message class="notice" severity="Info" content="Using local viewer resources. Syncfusion CDN unavailable."/>}
+    </aside>
+  }
+</main>
+<ejs-dialog #dialog id="signDialog" cssClass="signing" header="Add signature" width="460px" [isModal]="true" [allowDragging]="true"
+  [visible]="false" [showCloseIcon]="true" [animationSettings]="{effect:'None'}" (open)="focusUrl($event)" (close)="dialogClosed($event)">
+  <div class="role">{{selected?.name==='buyerSignature' ? 'Buyer' : selected?.name==='managerSignature' ? 'Manager' : selected?.name}} {{sample ? ' · '+(data?.order?.id || '') : ''}}</div>
+  <div class="url-label"><label for="signatureUrl">Signature image URL</label><button ejs-button cssClass="e-flat" [disabled]="!sampleImage" (click)="sampleUrl()">Use sample URL</button></div>
+  <ejs-textbox [htmlAttributes]="{id: 'signatureUrl'}"  placeholder="https://example.com/signature.png" [value]="url" (input)="change($event.value || '')"/>
+  <div class="fetch-row"><small>PNG, JPG, JPEG, GIF, BMP or WebP</small><button ejs-button (click)="fetchSignature()">Fetch Signature</button></div>
+  <div class="feedback" aria-live="polite" [class.err]="error">{{message}}</div>
+  <div class="paper"><canvas id="preview" aria-label="Signature preview" width="300" height="200"></canvas>@if(!ready){<span>Signature preview</span>}</div>
+  <div class="actions"><button ejs-button (click)="close()">Cancel</button><button ejs-button cssClass="e-primary" [disabled]="!ready" (click)="save()">Save</button></div>
+</ejs-dialog>
+
+<ejs-dialog #calendarDialog id="calendarDialog" width="340px" [isModal]="true" [visible]="false"
+  [showCloseIcon]="true" [animationSettings]="{effect:'None'}" (close)="calendarClosed()">
+  <ejs-calendar #calendar (change)="chooseDate($event.value!)"/>
+</ejs-dialog>

@@ -1,0 +1,55 @@
+@import "tailwindcss/utilities" source("./");
+:root{--workspace:#f2f4f8;--surface:white;--text:#172033;--muted:#526177;--edge:#dfe4ed;--primary:#4f46e5;--danger:#b42318}
+@media(prefers-color-scheme:dark){:root{--workspace:#121926;--surface:#1e2635;--text:#f1f5f9;--muted:#c1cbdb;--edge:#364255;--primary:#a5b4fc;--danger:#fda29b}}
+body{margin:0;background:var(--workspace);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+po-app{box-sizing:border-box;padding-top:var(--notice-space,0px);height:100dvh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;padding:14px 22px;gap:12px;border-bottom:1px solid var(--edge);background:var(--surface);flex-wrap:wrap}
+.brand{background:#4f46e5;color:white;width:36px;height:36px;display:grid;place-items:center;border-radius:10px}
+h1{margin:0;letter-spacing:-.45px;font-size:19px;font-weight:650}
+.po-id{font-size:13px;color:var(--muted);border-left:1px solid var(--edge);padding-left:14px}
+.mode{margin-left:auto}
+main{display:flex;padding:16px;gap:16px;min-height:0;flex:1}
+.workspace{flex:1;min-width:0;min-height:0;position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--edge);border-radius:12px}
+main>aside{width:300px;display:flex;flex-direction:column;min-height:0}
+.notice{font-size:12px;color:var(--muted);margin:10px 6px 0}
+.state{position:absolute;inset:0;background:var(--surface);display:grid;place-content:center;gap:12px;justify-items:center;z-index:10}
+.custom-sign .e-pv-signature-dialog-height{display:none!important}
+body .signing.e-dialog{border-radius:14px;max-width:calc(100vw - 28px);background:var(--surface);color:var(--text)}
+body .signing .e-dlg-content{padding:0 22px 20px}
+.signing .role{margin:0 0 12px;color:var(--muted)}
+.url-label,.fetch-row,.actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.url-label label{font-weight:600}
+.signing .url-label button.e-flat{color:var(--primary)}
+.fetch-row{margin-top:10px}
+.fetch-row small{font-size:12px;color:var(--muted)}
+.feedback{min-height:21px;margin:9px 0;color:var(--muted)}
+.feedback.err{color:var(--danger)}
+.paper{display:grid;place-items:center;position:relative;background:white;border:1px dashed #a8b2c4;border-radius:8px}
+.paper span{position:absolute;color:#64748b}
+#preview{display:block;max-width:100%;height:auto}
+.actions{justify-content:flex-end;margin-top:20px}
+.signing .actions button{min-width:80px}
+.signing .actions .e-primary:not(:disabled){background:#4f46e5;color:#fff}
+.signing .actions .e-primary:hover:not(:disabled){background:#4338ca}
+button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media(max-width:899px){
+  main{flex-direction:column;padding:8px;gap:8px}
+  main>aside{width:100%;order:-1;max-height:40dvh}
+  .topbar{padding:10px 12px;gap:8px}
+  h1{font-size:17px}
+  .mode{margin-left:0}
+  .brand{width:30px;height:30px}
+  .po-id{padding-left:8px;font-size:12px}
+  .notice{margin:4px}
+}
+po-review button[aria-expanded]{background:transparent;border:0}
+.date-error{padding:10px 12px;background:var(--surface);color:var(--danger);border:1px solid currentColor;border-radius:8px;margin-bottom:8px}
+.workspace .e-pv-datetime-composite:focus-within{outline:2px solid var(--primary);outline-offset:1px}
+
+.workspace button.e-btn.po-calendar {position:absolute;right:1%;top:5%;width:20%;height:90%;min-width:0;padding:0;display:grid;place-items:center;color:#172033}
+.workspace button.e-btn.po-calendar .e-btn-icon {margin:0;font-size:14px}
+.workspace input:is([readonly],:disabled) + .po-calendar{display:none}
+.workspace input:has(+ .po-calendar){box-sizing:border-box;padding-right:22%}
+#calendarDialog .e-dlg-content {display:flex;justify-content:center;padding:8px}
+
+.loading-spinner {display:block;position:relative;width:40px;height:40px}
